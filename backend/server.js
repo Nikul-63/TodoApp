@@ -16,6 +16,14 @@ mongoose
 .catch((err) => console.log(err));
 
 // GET: get all the todos
+app.get("/", async(req, res) => {
+    console.log("Server is running successfully..!");
+});
+
+app.get("/health", async(req, res) => {
+    console.log("Server is healthy..!");
+});
+
 app.get("/todos", async (req, res) => {
     const todos = await Todo.find();
     res.json(todos);
