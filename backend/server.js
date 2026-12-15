@@ -17,11 +17,14 @@ mongoose
 
 // GET: get all the todos
 app.get("/", async(req, res) => {
-    console.log("Server is running successfully..!");
+    res.status(200).send("Server is running successfully..!");
 });
 
 app.get("/health", async(req, res) => {
-    console.log("Server is healthy..!");
+    res.status(200).json({
+        status: "ok",
+        message: "Server is healthy..!"
+    });
 });
 
 app.get("/todos", async (req, res) => {
